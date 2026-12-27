@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Armbian%20%7C%20Linux%205.x%20%7C%206.x-green.svg)]()
 [![Hardware](https://img.shields.io/badge/Hardware-ZTE%20B860H%20%7C%20FiberHome%20HG680P%20%7C%20S905X-orange.svg)]()
-[![Release](https://img.shields.io/badge/GitHub-Release%20v1.0.0-brightgreen.svg)](https://github.com/gustiarto/rtl8189fs-armbian/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/GitHub-Release%20v1.0.0-brightgreen.svg)](https://github.com/ridintek/rtl8189fs-armbian/releases/tag/v1.0.0)
 
 A community-maintained out-of-tree Linux kernel driver and prebuilt module repository for the **Realtek RTL8189FTV / RTL8189FS** SDIO Wi-Fi chipset. Optimized for Amlogic TV Box Single Board Computers (SBCs) such as **ZTE ZXV10 B860H (v1 / v2 / v2.1)** and **FiberHome HG680P** running modern Armbian Linux kernels (Linux 5.x and 6.x).
 
@@ -17,7 +17,7 @@ Because Realtek does not maintain `8189fs` in the official mainline Linux kernel
 
 This repository provides:
 1. **Fully patched source code** capable of compiling cleanly on modern ARM64 Linux kernels (including Linux 6.1.x / 6.6.x).
-2. **Prebuilt driver modules (`.ko`)** in tree and via [GitHub Releases](https://github.com/gustiarto/rtl8189fs-armbian/releases/tag/v1.0.0) (e.g. `6.1.170-ophub`).
+2. **Prebuilt driver modules (`.ko`)** in tree and via [GitHub Releases](https://github.com/ridintek/rtl8189fs-armbian/releases/tag/v1.0.0) (e.g. `6.12.122-ophub`).
 3. **Automated installer script (`install.sh`)** for one-command build and installation.
 
 ---
@@ -31,7 +31,7 @@ This repository provides:
   - FiberHome HG680P (Amlogic S905X - 1GB & 2GB RAM)
   - Other Amlogic S905X / S905W TV Box SBCs with internal RTL8189FTV/FS
 - **Supported Operating Systems**: Armbian 20.x - 26.x (Debian / Ubuntu 22.04 / 24.04 LTS arm64)
-- **Tested Kernels**: `Linux 6.1.170-ophub` (and compatible Linux 5.x/6.x ARM64 kernels)
+- **Tested Kernels**: `Linux 6.12.122-ophub` (and compatible Linux 5.x/6.x ARM64 kernels)
 
 ---
 
@@ -55,7 +55,7 @@ SDIO_ID=024C:F179
 Clone this repository to your Armbian device and run the automated installer:
 
 ```bash
-git clone https://github.com/gustiarto/rtl8189fs-armbian.git
+git clone https://github.com/ridintek/rtl8189fs-armbian.git
 cd rtl8189fs-armbian
 chmod +x install.sh
 ./install.sh
@@ -69,23 +69,23 @@ The script will automatically detect your active kernel version:
 
 ## 📦 Prebuilt Binary Download & Release
 
-Prebuilt binary modules are stored in  as well as published on **[GitHub Releases](https://github.com/gustiarto/rtl8189fs-armbian/releases)**.
+Prebuilt binary modules are stored in  as well as published on **[GitHub Releases](https://github.com/ridintek/rtl8189fs-armbian/releases)**.
 
-If your system runs **Armbian Kernel `6.1.170-ophub`**, you can install the prebuilt binary directly:
+If your system runs **Armbian Kernel `6.12.122-ophub`**, you can install the prebuilt binary directly:
 
 ### Option A: Install from repository clone
 ```bash
 sudo mkdir -p /lib/modules/$(uname -r)/kernel/drivers/net/wireless/realtek/rtl8189fs
-sudo cp prebuilt/6.1.170-ophub/8189fs.ko /lib/modules/$(uname -r)/kernel/drivers/net/wireless/realtek/rtl8189fs/
+sudo cp prebuilt/6.12.122-ophub/8189fs.ko /lib/modules/$(uname -r)/kernel/drivers/net/wireless/realtek/rtl8189fs/
 sudo depmod -a
 sudo modprobe 8189fs
 ```
 
 ### Option B: Download directly from GitHub Release
 ```bash
-wget https://github.com/gustiarto/rtl8189fs-armbian/releases/download/v1.0.0/8189fs-6.1.170-ophub.ko
+wget https://github.com/ridintek/rtl8189fs-armbian/releases/download/v1.0.0/8189fs-6.12.122-ophub.ko
 sudo mkdir -p /lib/modules/$(uname -r)/kernel/drivers/net/wireless/realtek/rtl8189fs
-sudo cp 8189fs-6.1.170-ophub.ko /lib/modules/$(uname -r)/kernel/drivers/net/wireless/realtek/rtl8189fs/8189fs.ko
+sudo cp 8189fs-6.12.122-ophub.ko /lib/modules/$(uname -r)/kernel/drivers/net/wireless/realtek/rtl8189fs/8189fs.ko
 sudo depmod -a
 sudo modprobe 8189fs
 ```
@@ -143,5 +143,6 @@ sudo nmcli dev wifi connect "YOUR_SSID" password "YOUR_PASSWORD" ifname wlan1
 ## 📄 License & Credits
 
 - Driver Source based on Realtek Linux WLAN driver (`rtl8189fs`), maintained for modern Linux kernels by [jwrdegoede](https://github.com/jwrdegoede/rtl8189ES_linux) and the Armbian community.
-- Maintained & packaged for ZTE B860H / HG680P Armbian users by [Gusti Arto](https://github.com/gustiarto).
+- Forked from [Gusti Arto](https://github.com/gustiarto/rtl8189fs-armbian).
+- Maintained & packaged for ZTE B860H / HG680P Armbian users by [Riyan Widiyanto](https://github.com/ridintek).
 - License: GNU General Public License v2.0 (GPL-2.0).
